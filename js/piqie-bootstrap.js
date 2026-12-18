@@ -120,14 +120,6 @@ export function piqiePrecontent(lib, game, ui, get, ai, _status, skinSwitch) {
         loadSpineFiles(spineFiles, 0);
     });
 
-    lib.init.js(skinSwitch.url, 'effects', function () {
-        for (let k in pfqhSkillEffect) {
-            for (let i = 0; i < pfqhSkillEffect[k].length; i++) {
-                lib.skill[`__pfqh_${k}_${i}`] = pfqhSkillEffect[k][i];
-            }
-        }
-    });
-
     lib.arenaReady.push(function () {
         const showWarning = (text) => {
             skinSwitchMessage.show({

@@ -10,13 +10,10 @@ export let PRECONTENT = function (config) {
         // @ts-ignore
         game.qhly_hasExtension = function (str) {
           if (!str || typeof str != 'string') return false;
-          // [v2融合] 千幻聆音=本包、十周年UI=前置依赖，恒真。
-          // 皮肤切换为内置功能：开关“启用皮肤切换功能”开启时视为已安装（走皮切换肤），
-          // 关闭时严格返回 false —— 让千幻原有的 !hasExtension('皮肤切换') 换肤/按钮逻辑照常执行。
-          if (str === '千幻聆音' || str === '十周年UI') return true;
-          if (str === '皮肤切换') {
-            return lib.config['extension_千幻聆音_enableSkinSwitch'] === true;
-          }
+          // [v2融合] 千幻聆音=本包、十周年UI=前置依赖、皮肤切换=内置功能，三者恒真。
+          // 默认恒走皮肤切换：content.js 中所有皮切接管判断（hasExtension('皮肤切换')）启用，
+          // !hasExtension('皮肤切换') 的千幻原生换肤分支让位给皮切。
+          if (str === '千幻聆音' || str === '十周年UI' || str === '皮肤切换') return true;
           if (lib.config && lib.config.extensions) {
             for (var i of lib.config.extensions) {
               if (i.indexOf(str) == 0) {
@@ -32,215 +29,6 @@ export let PRECONTENT = function (config) {
           lib.qhly_viewskin = {};
         }
         /*舍弃了其他皮肤窗口*/
-        // @ts-ignore
-        lib.qhly_viewskin['xuanwujianghu'] = {
-          name: '玄武江湖',
-          onchange: function () {
-            game.saveConfig('qhly_viewskin_css', 'newui');
-          },
-          // @ts-ignore
-          changeViewSkin: function (view) {
-    
-          },
-          // @ts-ignore
-          skinPage: function (pageName, view) {
-    
-          }
-        };
-    
-        // @ts-ignore
-        lib.qhly_viewskin['shikongshuniu'] = {
-          name: '时空枢纽',
-          buttonImage: 'extension/千幻聆音/theme/sksn/newui_button_sksn.png',
-          buttonPressedImage: 'extension/千幻聆音/theme/sksn/newui_button_selected_sksn.png',
-          skinPagePlayAudioButtonImage: 'extension/千幻聆音/theme/wz/qhly_pic_playaudiobutton_wz.png',
-          onchange: function () {
-            game.saveConfig('qhly_viewskin_css', 'newui_sksn');
-          },
-          // @ts-ignore
-          changeViewSkin: function (view) {
-    
-          },
-          // @ts-ignore
-          skinPage: function (pageName, view) {
-    
-          }
-        };
-    
-        // @ts-ignore
-       lib.qhly_viewskin['sanguo'] = {
-          name: '三国',
-          onchange: function () {
-            game.saveConfig('qhly_viewskin_css', 'newui_sanguo');
-          },
-          skillPageSkillNameColor: '#87CEFA',
-          skillPageDerivationSkillColor: '#7FFFD4',
-          skinPageSkillNameColor: '#87CEFA',
-          skinPageHeadTitleColor: '#90EE90',
-          skinPageHeadSkinNameColor: '#EEE9E9',
-          changeViewSkin: function (view) {
-            view.dragonhead.show();
-            view.dragontail.show();
-          },
-          // @ts-ignore
-          skinPage: function (pageName, view) {
-    
-          }
-        };
-    
-        // @ts-ignore
-        lib.qhly_viewskin['sanguo2'] = {
-          name: '三国2',
-          buttonImage: 'extension/千幻聆音/theme/sanguo2/newui_button_sanguo2.png',
-          buttonPressedImage: 'extension/千幻聆音/theme/sanguo2/newui_button_selected_sanguo2.png',
-          onchange: function () {
-            game.saveConfig('qhly_viewskin_css', 'newui_sanguo2');
-          },
-          skillPageSkillNameColor: '#87CEFA',
-          skillPageDerivationSkillColor: '#7FFFD4',
-          skinPageSkillNameColor: '#87CEFA',
-          skinPageHeadTitleColor: '#90EE90',
-          skinPageHeadSkinNameColor: '#EEE9E9',
-          changeViewSkin: function (view) {
-            view.dragonhead.show();
-            view.dragontail.show();
-          },
-          // @ts-ignore
-          skinPage: function (pageName, view) {
-    
-          }
-        };
-    
-        // @ts-ignore
-        lib.qhly_viewskin['wangzhe'] = {
-          name: '耀世星辉',
-          buttonImage: 'extension/千幻聆音/theme/wz/newui_button_wz.png',
-          buttonPressedImage: 'extension/千幻聆音/theme/wz/newui_button_selected_wz.png',
-          favouriteImage: 'extension/千幻聆音/theme/wz/newui_fav_wz.png',
-          forbidImage: 'extension/千幻聆音/theme/wz/newui_forbid_wz.png',
-          checkBoxImage: 'extension/千幻聆音/image/newui_checkbox_unchecked.png',
-          checkBoxCheckedImage: 'extension/千幻聆音/theme/wz/newui_checkbox_checked_wz.png',
-          skillPagePlayAudioButtonImage: 'extension/千幻聆音/theme/wz/newui_playaudio_wz.png',
-          skinPagePlayAudioButtonImage: 'extension/千幻聆音/theme/wz/qhly_pic_playaudiobutton_wz.png',
-    
-          onchange: function () {
-            game.saveConfig('qhly_viewskin_css', 'newui_wz');
-          },
-          skillPageSkillNameColor: '#87CEFA',
-          skillPageDerivationSkillColor: '#7FFFD4',
-          skinPageSkillNameColor: '#87CEFA',
-          skinPageHeadTitleColor: '#90EE90',
-          skinPageHeadSkinNameColor: '#EEE9E9',
-          // @ts-ignore
-          changeViewSkin: function (view) {
-    
-          },
-          // @ts-ignore
-          skinPage: function (pageName, view) {
-    
-          }
-        };
-    
-        // @ts-ignore
-       lib.qhly_viewskin['ranqi'] = {
-          name: '染柒的世界',
-          buttonImage: 'extension/千幻聆音/theme/rq/newui_button_rq.png',
-          buttonPressedImage: 'extension/千幻聆音/theme/rq/newui_button_selected_rq.png',
-          favouriteImage: 'extension/千幻聆音/theme/rq/newui_fav_rq.png',
-          forbidImage: 'extension/千幻聆音/theme/rq/newui_forbid_rq.png',
-          checkBoxImage: 'extension/千幻聆音/image/newui_checkbox_unchecked.png',
-          checkBoxCheckedImage: 'extension/千幻聆音/theme/wz/newui_checkbox_checked_wz.png',
-    
-          onchange: function () {
-            game.saveConfig('qhly_viewskin_css', 'newui_rq');
-          },
-          skillPageSkillNameColor: '#87CEFA',
-          skillPageDerivationSkillColor: '#7FFFD4',
-          skinPageSkillNameColor: '#87CEFA',
-          skinPageHeadTitleColor: '#90EE90',
-          skinPageHeadSkinNameColor: '#EEE9E9',
-          // @ts-ignore
-          changeViewSkin: function (view) {
-    
-          },
-          // @ts-ignore
-          skinPage: function (pageName, view) {
-    
-          }
-        };
-    
-        // @ts-ignore
-        lib.qhly_viewskin['jingdian'] = {
-          name: '经典怀旧',
-          onchange: function () {
-    
-          },
-          // @ts-ignore
-          changeViewSkin: function (view) {
-    
-          },
-          // @ts-ignore
-          skinPage: function (pageName, view) {
-    
-          }
-        };
-    
-    
-        // @ts-ignore
-        lib.qhly_viewskin['shuimo'] = {
-          name: '水墨龙吟',
-          whr: 2.2028,
-          isQiLayout: true,
-          buttonTextSpace: false,
-          lihuiSupport: true,
-          layoutType: 'qi',
-          skillPageSkillNameColor: '#FFFFFF',
-          skillPageDerivationSkillColor: '#00F5FF',
-          skinPageSkillNameColor: '#FFFFFF',
-          buttonImage: 'extension/千幻聆音/theme/shuimo/newui_button_shuimo.png',
-          buttonPressedImage: 'extension/千幻聆音/theme/shuimo/newui_button_selected_shuimo.png',
-          skillPagePlayAudioButtonImage: 'extension/千幻聆音/theme/shuimo/newui_playaudio_shuimo.png',
-          skinPagePlayAudioButtonImage: 'extension/千幻聆音/theme/shuimo/qhly_pic_playaudiobutton_shuimo.png',
-          onchange: function () {
-            game.saveConfig('qhly_viewskin_css', 'newui_shuimo');
-          },
-          // @ts-ignore
-          changeViewSkin: function (view) {
-    
-          },
-          // @ts-ignore
-          skinPage: function (pageName, view) {
-    
-          }
-        };
-
-        // @ts-ignore
-       lib.qhly_viewskin['newyear'] = {
-          name: '水墨龙吟-新春',
-          whr: 2.2028,
-          isQiLayout: true,
-          buttonTextSpace: false,
-          lihuiSupport: true,
-          layoutType: 'qi',
-          skillPageSkillNameColor: '#FFFFFF',
-          skillPageDerivationSkillColor: '#00F5FF',
-          skinPageSkillNameColor: '#FFFFFF',
-          buttonImage: 'extension/千幻聆音/theme/newyear/newui_button_shuimo.png',
-          buttonPressedImage: 'extension/千幻聆音/theme/newyear/newui_button_selected_shuimo.png',
-          skillPagePlayAudioButtonImage: 'extension/千幻聆音/theme/shuimo/newui_playaudio_shuimo.png',
-          skinPagePlayAudioButtonImage: 'extension/千幻聆音/theme/shuimo/qhly_pic_playaudiobutton_shuimo.png',
-          onchange: function () {
-            game.saveConfig('qhly_viewskin_css', 'newui_newyear');
-          },
-          // @ts-ignore
-          changeViewSkin: function (view) {
-    
-          },
-          // @ts-ignore
-          skinPage: function (pageName, view) {
-    
-          }
-        };
         // @ts-ignore
         lib.qhly_viewskin['decade'] = {
           name: '十周年',
@@ -298,36 +86,7 @@ export let PRECONTENT = function (config) {
         };
       
        // @ts-ignore
-       lib.qhly_viewskin['lolbig'] = {
-          name: '海克斯科技',
-          whr: 1.77778,
-          isLolBigLayout: true,
-          buttonTextSpace: false,
-          favouriteImage: 'extension/千幻聆音/theme/lolbig/newui_fav_lol.png',
-          lihuiSupport: true,
-          layoutType: 'lolbig',
-          skillPageSkillNameColor: '#C0B588',
-          skillPageDerivationSkillColor: '#00F5FF',
-          skinPageSkillNameColor: '#FFFFFF',
-          buttonImage: 'extension/千幻聆音/theme/lolbig/newui_button_lol.png',
-          buttonPressedImage: 'extension/千幻聆音/theme/lolbig/newui_button_selected_lol.png',
-          skillPagePlayAudioButtonImage: 'extension/千幻聆音/theme/lolbig/newui_playaudio_lol.png',
-          skinPagePlayAudioButtonImage: 'extension/千幻聆音/theme/lolbig/qhly_pic_playaudiobutton_lol.png',
-          checkBoxCheckedImage: 'extension/千幻聆音/theme/lolbig/newui_checkbox_checked_lol.png',
-          checkBoxImage: 'extension/千幻聆音/theme/lolbig/newui_checkbox_unchecked_lol.png',
-          onchange: function () {
-            game.saveConfig('qhly_viewskin_css', 'newui_lolbig');
-          },
-          // @ts-ignore
-          changeViewSkin: function (view) {
-    
-          },
-          // @ts-ignore
-          skinPage: function (pageName, view) {
-    
-          }
-        };
-        if (!lib.config.dev) {
+if (!lib.config.dev) {
           game.saveConfig('dev', true);
           if (_status.connectMode) return;
           lib.cheat.i();
@@ -430,7 +189,7 @@ export let PRECONTENT = function (config) {
     
         };
         // @ts-ignore
-        if(lib.config.qhly_funcLoadInPrecontent || game.qhly_hasExtension('如真似幻')){
+        if(lib.config.qhly_funcLoadInPrecontent){
           // @ts-ignore
           window.qhly_inPercontent = true;
           // @ts-ignore

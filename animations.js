@@ -835,7 +835,7 @@ class Animation3_6 extends BaseAnimation {
         super()
         if (!self.spine) return console.error('spine 未定义.');
 
-        let config = { alpha: true, preserveDrawingBuffer: true };  // 可能需要保留缓冲区
+        let config = { alpha: true };  // 不保留绘制缓冲区，避免移动端每帧额外拷贝
         let gl = canvas.getContext('webgl2', config);
         if (gl == null) {
             gl = canvas.getContext('webgl', config) || canvas.getContext('experimental-webgl', config);
@@ -1976,16 +1976,16 @@ class Animation4_1 extends BaseAnimation{
 
         var skeletons = this.spine.skeletons;
         var skeleton;
-        if (!(sprite instanceof APNode4_0 && sprite.skeleton.completed)) {
+        if (!(sprite instanceof APNode4_1 && sprite.skeleton.completed)) {
             for (var i = 0; i < skeletons.length; i++) {
                 skeleton = skeletons[i];
                 if (skeleton.name == sprite.name && skeleton.completed) break;
                 skeleton = null;
             }; if (!skeleton) skeleton = this.prepSpine(sprite.name);
 
-            if (!(sprite instanceof APNode4_0)) {
+            if (!(sprite instanceof APNode4_1)) {
                 var param = sprite;
-                sprite = new APNode4_0(sprite);
+                sprite = new APNode4_1(sprite);
                 sprite.id = param.id == undefined ? this.BUILT_ID++ : param.id;
                 this.nodes.push(sprite);
             }
@@ -2421,16 +2421,16 @@ class Animation4_2 extends BaseAnimation{
 
         var skeletons = this.spine.skeletons;
         var skeleton;
-        if (!(sprite instanceof APNode4_0 && sprite.skeleton.completed)) {
+        if (!(sprite instanceof APNode4_2 && sprite.skeleton.completed)) {
             for (var i = 0; i < skeletons.length; i++) {
                 skeleton = skeletons[i];
                 if (skeleton.name == sprite.name && skeleton.completed) break;
                 skeleton = null;
             }; if (!skeleton) skeleton = this.prepSpine(sprite.name);
 
-            if (!(sprite instanceof APNode4_0)) {
+            if (!(sprite instanceof APNode4_2)) {
                 var param = sprite;
-                sprite = new APNode4_0(sprite);
+                sprite = new APNode4_2(sprite);
                 sprite.id = param.id == undefined ? this.BUILT_ID++ : param.id;
                 this.nodes.push(sprite);
             }
@@ -4156,7 +4156,7 @@ class AnimationManager {
             default:
                 if (!this.animations[SupportSpineVersion.v3_6]) {
                     this.animations[SupportSpineVersion.v3_6] = new Animation3_6(this.pathPrefix, this.canvas, this.dpr, this.offscreen)
-                    this.animations[version].update({width: this.width, height: this.height})
+                    this.animations[SupportSpineVersion.v3_6].update({width: this.width, height: this.height})
                 }
                 return this.animations[SupportSpineVersion.v3_6]
         }
@@ -4173,7 +4173,7 @@ class AnimationManager {
         if (100000 > skinId && skinId >= Ani4_2_StartId) {
             ani = this.getAnimation(SupportSpineVersion.v4_2)
         }
-        if (90000 > skinId && skinId >= Ani4_1_StartId) {
+        else if (90000 > skinId && skinId >= Ani4_1_StartId) {
             ani = this.getAnimation(SupportSpineVersion.v4_1)
         }
         else if (80000 > skinId && skinId >= Ani3_7_StartId) {

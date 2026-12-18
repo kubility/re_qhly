@@ -48,12 +48,21 @@ var newDuilib;
 		
 		observer.observeId = 0;
 		observer.callbacks = {};
-		return function (target, callback) {
+		var observeSize = function (target, callback) {
 			var obs = observer;
 			target.observeId = obs.observeId++;
 			obs.observe(target);
 			obs.callbacks[target.observeId] = callback;
-		}
+		};
+		// [修复] 注销观察：动皮实例销毁时调用，避免 callbacks 字典与 canvas 永久驻留
+		observeSize.unobserve = function (target) {
+			if (!target || target.observeId == null) return;
+			var id = target.observeId;
+			try { observer.unobserve(target); } catch (e) {}
+			delete observer.callbacks[id];
+			try { delete target.observeId; } catch (e) {}
+		};
+		return observeSize;
 	})();
 	
 	newDuilib.lerp = function(min, max, fraction){
@@ -1165,7 +1174,16 @@ var newDuilib;
 
 					// 这将从主线程的HTMLCanvasElement对象返回一个OffscreenCanvas 对象
 					// https://developer.mozilla.org/zh-CN/docs/Web/API/OffscreenCanvas
-					var canvas = this.canvas.transferControlToOffscreen();
+					var canvas;
+					try {
+						canvas = this.canvas.transferControlToOffscreen();
+					} catch (e) {
+						// WebView 声明支持 OffscreenCanvas 但 transfer 抛异常：清理后走下面的主线程渲染回退
+						if (newDuilib.observeSize && newDuilib.observeSize.unobserve) newDuilib.observeSize.unobserve(this.canvas);
+						this.canvas = null;
+						this.renderer = null;
+						break;
+					}
 					// worker与主线程的通信方式, 这里是发起一个创建动态皮肤的请求
 
 					if (skinSwitch.isMobile()) {
@@ -1325,7 +1343,30 @@ var newDuilib;
 				height: this.height,
 			});
 		}
-		
+
+		// [修复] 真正销毁：释放 worker 实例/WebGL context、归还槽位、注销尺寸监听。
+		// 只在武将彻底离场（uninit/重开局）时调用；切换皮肤走 stop+play 复用实例，不调 destroy。
+		DynamicPlayer.prototype.destroy = function () {
+			if (this.destroyed) return;
+			this.destroyed = true;
+			// 注销 observeSize 回调，避免 canvas 与闭包永久驻留
+			if (this.canvas && typeof newDuilib.observeSize === 'function' && newDuilib.observeSize.unobserve) {
+				newDuilib.observeSize.unobserve(this.canvas);
+			}
+			if (this.offscreen) {
+				if (this.renderer) {
+					this.renderer.postMessage({ message: 'DESTROY', id: this.id });
+					// 归还 worker 槽位，让 context 数能降回来
+					if (this.renderer.capacity > 0) this.renderer.capacity--;
+				}
+			} else if (this.renderer && typeof this.renderer.destroy === 'function') {
+				this.renderer.destroy();
+			}
+			if (this.canvas && this.canvas.parentNode) this.canvas.parentNode.removeChild(this.canvas);
+			this.canvas = null;
+			this.renderer = null;
+		};
+
 		return DynamicPlayer;
 	})();
 	var window = self;

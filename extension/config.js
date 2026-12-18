@@ -989,16 +989,5 @@ export let CONFIG = {
           game.reload();
         }
       }
-    },
-    "qhly_plugin": {
-      "name": "<b>点击设置插件</b>",
-      "clear": true,
-      onclick: function () {
-        // @ts-ignore
-        if(window.qhly_openPluginWindow){
-          // @ts-ignore
-          window.qhly_openPluginWindow();
-        }
-      }
-    },
+    }
 };

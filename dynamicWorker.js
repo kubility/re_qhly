@@ -2325,7 +2325,7 @@ function completeParams(node) {
 		}
 	}
 
-	// 这是原来的EngEX扩展的判断手杀真动皮的写法. player.pos用来调整出框位置参数, 兼容此种写法, 如果填写了pos认为是原来的真动皮
+	// player.pos 用于调整出框位置；填写了 pos 就按真动皮处理
 	if (player.pos) {
 		gongjiAction = {
 			name: node.name,  // 和原来的皮肤一样

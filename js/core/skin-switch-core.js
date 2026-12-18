@@ -35,12 +35,9 @@ export function createSkinSwitchCore(lib, game, ui, get) {
         },
         game_hasExtension: function (str) {
             if (!str || typeof str != 'string') return false;
-            // [v2融合] 千幻聆音=本包、十周年UI=前置依赖，恒真。
-            // 皮肤切换为内置功能：开关“启用皮肤切换功能”开启时视为已安装，关闭时返回 false。
-            if (str === '千幻聆音' || str === '十周年UI') return true;
-            if (str === '皮肤切换') {
-                return lib.config['extension_千幻聆音_enableSkinSwitch'] === true;
-            }
+            // [v2融合] 千幻聆音=本包、十周年UI=前置依赖、皮肤切换=内置功能，三者恒真。
+            // 默认恒走皮肤切换，不再受开关控制。
+            if (str === '千幻聆音' || str === '十周年UI' || str === '皮肤切换') return true;
             if (lib.config && lib.config.extensions) {
                 for (var i of lib.config.extensions) {
                     if (i.indexOf(str) == 0) {

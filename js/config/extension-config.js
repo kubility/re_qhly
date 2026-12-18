@@ -1,13 +1,6 @@
 export function createExtensionConfig(lib, game, skinSwitch) {
     return {
-        "enableSkinSwitch": {
-            name: "启用皮肤切换功能",
-            "init": false,
-            "intro": "开启：皮切接管换肤/出框/动皮；关闭：回退到千幻原生换肤（默认，按钮与换肤最稳定）。切换后需重开游戏生效。",
-            onchange: function (value) {
-                // 开关在 precontent/content 阶段决定是否装配皮切，需重开游戏生效
-            }
-        },
+        // [v2融合] 皮肤切换默认启用，不再提供开关；换肤/出框/动皮恒由内置皮切接管。
         "previewDynamic": {
             name: "<div><button onclick='skinSwitch.previewDynamic()'>预览spine动画(资源文件放入asset文件中)</button></div>",
             clear: true
@@ -35,7 +28,7 @@ export function createExtensionConfig(lib, game, skinSwitch) {
         'useDynamic': {
             name: "使用出框功能",
             "init": true,
-            "intro": "如果设备不支持离屏渲染或者使用EngEx或D扩展出框, 请关闭此出框功能",
+            "intro": "如果设备不支持离屏渲染, 请关闭此出框功能",
         },
         'isAttackFlipX': {
             name: "AI出框是否翻转X轴",

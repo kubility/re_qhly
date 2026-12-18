@@ -314,7 +314,6 @@ window.qhly_import(function(lib, game, ui, get, ai, _status){
             cplayer.node[avatar].qhly_origin_setBackgroundImage(cplayer._qhly_skinChange[avatar == 'avatar2' ? 1 : 0]);
             if (!_status.qhly_replaceSkin[playerName]) _status.qhly_replaceSkin[playerName] = {};
             _status.qhly_replaceSkin[playerName][skin] = cplayer._qhly_skinChange[avatar == 'avatar2' ? 1 : 0];
-            if (window.decadeUI && !game.qhly_hasExtension('皮肤切换') && !game.qhly_hasExtension('EpicFX')) game.qhly_changeDynamicSkin(cplayer, undefined, undefined, avatar == 'avatar2');
           });
           if (subView.avatarImage.dynamic && subView.avatarImage.dynamic.renderer.postMessage) {
             subView.avatarImage.dynamic.renderer.postMessage({
