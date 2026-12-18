@@ -196,8 +196,13 @@ export let CONTENT = function (config, pack) {
     lib.arenaReady.push(function () {
       const oldLogSkill = lib.element.player.logSkill;
       lib.element.player.logSkill = function (name, targets, nature, logv) {
-        game.qhly_changeSkillSkin(this, name);
-        oldLogSkill.apply(this, arguments);
+        try {
+          game.qhly_changeSkillSkin(this, name);
+        } catch (e) {
+          // 换肤异常不影响原生的技能日志播报
+        } finally {
+          oldLogSkill.apply(this, arguments);
+        }
       }
       if (!window.decadeUI) {
         let viewConfig = lib.config['extension_千幻聆音_qhly_currentViewSkin'];
@@ -1598,8 +1603,13 @@ export let CONTENT = function (config, pack) {
                 }
               }
             } else if (skin.transform) {
-              if (skin.transform.low) skin = eval(skin.transform.low);
-              else if (skin.transform.juexingji) skin = eval(skin.transform.juexingji);
+              try {
+                var transformExpr = skin.transform.low || skin.transform.juexingji;
+                var transformedSkin = transformExpr ? eval(transformExpr) : null;
+                if (transformedSkin) skin = transformedSkin;
+              } catch (e) {
+                // transform 求值失败时保持原皮肤，不让单个坏数据中断整条技能日志链
+              }
             }
             editArgument1 = 'dynamic2';
             editArgument2 = 'beijing2';
@@ -5582,8 +5592,7 @@ export let CONTENT = function (config, pack) {
               }
             });
           } else {
-            if (!_status.qhly_skinListCache) _status.qhly_skinListCache = {};
-            _status.qhly_skinListCache[name] = false;
+            // 开局文件系统可能尚未就绪：此处失败不缓存，让下次访问可重新检查
             callback(false);
           }
         });
@@ -7276,7 +7285,7 @@ export let CONTENT = function (config, pack) {
           } else {
             autoskin.setAttribute('data-auto', false);
             if (_status.qhly_changeSkinFunc) {
-              clearTimeout(_status.qhly_changeSkinFunc);
+              clearTimeout(_status.qhly_changeSkinTimer);
             }
           }
         })
@@ -8227,7 +8236,7 @@ export let CONTENT = function (config, pack) {
           } else {
             autoskin.setAttribute('data-auto', false);
             if (_status.qhly_changeSkinFunc) {
-              clearTimeout(_status.qhly_changeSkinFunc);
+              clearTimeout(_status.qhly_changeSkinTimer);
             }
           }
         })
@@ -10916,7 +10925,7 @@ export let CONTENT = function (config, pack) {
               } else {
                 autoskin.setAttribute('data-auto', false);
                 if (_status.qhly_changeSkinFunc) {
-                  clearTimeout(_status.qhly_changeSkinFunc);
+                  clearTimeout(_status.qhly_changeSkinTimer);
                 }
               }
             })
@@ -14031,7 +14040,7 @@ export let CONTENT = function (config, pack) {
             func(names, func);
           }
         };
-        setTimeout(_status.qhly_changeSkinFunc, parseInt(lib.config.qhly_autoChangeSkin) * 1000);
+        _status.qhly_changeSkinTimer = setTimeout(_status.qhly_changeSkinFunc, parseInt(lib.config.qhly_autoChangeSkin) * 1000);
       }
     };
     game.qhly_createSilder = function (min, max, value) {
